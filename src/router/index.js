@@ -7,6 +7,7 @@ import {
 } from 'vue-router'
 
 import routes from './routes.js'
+import { haySesion } from '../services/auth.js'
 
 /*
  * If not building with SSR mode, you can
@@ -32,6 +33,18 @@ export default defineRouter((/* { store, ssrContext } */) => {
     // quasar.conf.js -> build -> vueRouterMode
     // quasar.conf.js -> build -> publicPath
     history: createHistory(import.meta.env.QUASAR_VUE_ROUTER_BASE)
+  })
+
+  Router.beforeEach(to => {
+    if (to.meta.publica) {
+      return haySesion() && to.name === 'login' ? { name: 'dashboard' } : true
+    }
+
+    if (!haySesion()) {
+      return { name: 'login', query: { redirect: to.fullPath } }
+    }
+
+    return true
   })
 
   return Router
