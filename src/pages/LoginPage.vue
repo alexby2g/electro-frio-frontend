@@ -1,5 +1,5 @@
 <template>
-  <q-page class="login-page flex flex-center q-pa-md">
+  <main class="login-page flex flex-center q-pa-md">
     <div class="login-shell row no-wrap">
       <section class="login-brand column justify-between q-pa-xl gt-sm">
         <div>
@@ -115,7 +115,7 @@
         </q-form>
       </q-card>
     </div>
-  </q-page>
+  </main>
 </template>
 
 <script setup>
